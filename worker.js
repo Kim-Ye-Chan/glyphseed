@@ -1,6 +1,6 @@
 // 파이썬(Pyodide)을 띄우고 src/app.py의 기능을 그대로 부른다. 파일은 모두 같은 사이트에서 받고, 작업은 이 브라우저(IndexedDB)에 저장한다.
 import{loadPyodide}from'./vendor/pyodide.mjs';
-const READ=new Set(['list','library','state','glyph','ideas','text','font','preview','save','@font']);let py,run;
+const READ=new Set(['list','library','state','glyph','ideas','seeds','text','font','preview','save','@font']);let py,run;
 const sync=v=>new Promise((f,g)=>py.FS.syncfs(v,e=>e?g(e):f())),step=t=>postMessage(['step',t]);
 const boot=(async()=>{step('편집기를 준비하는 중입니다. 처음에는 조금 걸립니다.');py=await loadPyodide({indexURL:new URL('./vendor/',import.meta.url).href});await py.loadPackage(['numpy','shapely','fonttools'],{messageCallback(){}});
 step('글자 도구를 여는 중입니다.');const z=await fetch('app.zip');if(!z.ok)throw Error('app.zip '+z.status);py.unpackArchive(await z.arrayBuffer(),'zip',{extractDir:'/app'});py.FS.mkdirTree('/work');py.FS.mount(py.FS.filesystems.IDBFS,{},'/work');await sync(true);
