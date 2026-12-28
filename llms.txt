@@ -2,7 +2,7 @@
 
 > 창작자가 자기만의 문자와 소리를 만들고 폰트로 저장하는 웹앱. 모든 계산은 브라우저 안에서 한다.
 
-브라우저를 다룰 수 있으면 이 사이트를 열고 `await window.glyphseed.help()`를 부른다. 함수: read(), check(답), write(답, {new: true면 새 문자}), suggest(), svg(글), undo(), font(). 실패하면 {error}가 돌아온다. 다룰 수 없으면 작가가 메뉴의 'Claude와 함께 만들기'에서 글을 옮겨 준다.
+브라우저를 다룰 수 있으면 이 사이트를 열고 `await window.glyphseed.help()`를 부른다. 함수: read(), check(답), write(답, {new: true면 새 문자}), suggest(), svg(글), undo(), font(). 실패하면 {error}가 돌아온다. claude.ai 안에서 쓰는 판도 있다.
 
 ## 답의 형식
 
